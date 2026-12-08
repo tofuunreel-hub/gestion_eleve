@@ -8,6 +8,7 @@
 	body{
 		width: 100%;
 		heigth: 100%;
+		background-color: black;
 	}
 	h1{
 		width: 100%;

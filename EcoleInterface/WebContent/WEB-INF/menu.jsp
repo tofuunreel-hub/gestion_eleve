@@ -6,6 +6,8 @@
 <style>
         body {
                 margin: 0;
+				background-color: black;
+				color: green;
         }
         img {
                 display: block;
@@ -22,8 +24,9 @@
                 padding: 15px;
         }
         a{
-        		color: black;
+        		color: green;
         		text-decoration: none;
+        		font-family: Lucida Console;
         }
         a:hover{
         		font-weight: bold;
@@ -34,10 +37,10 @@
 <body>
 	<img src="resources/campus.jpg" alt="Campus School of Engineering">
 	<ul>
+		<li><a href="index.jsp">Menu</a></li>
 		<li><a href="addeleve.jsp">Add Eleve</a></li>
 		<li><a href="alleleveform.jsp">All Eleves</a></li>
 		<li><a href="searcheleve.jsp">Search Eleve</a></li>
-		<li><a href="index.jsp">Menu</a></li>
 	</ul>
 </body>
 </html>

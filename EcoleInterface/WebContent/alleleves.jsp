@@ -4,6 +4,11 @@
 <!DOCTYPE html>
 <html>
 <head>
+<style>
+	c{
+        		font-family: monospace;
+       }
+</style>
 <meta charset="ISO-8859-1">
 <title>All Eleve</title>
 </head>
