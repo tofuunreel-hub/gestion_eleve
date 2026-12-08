@@ -5,7 +5,14 @@
 <html>
 <head>
 <style>
-	
+	body{
+		width: 100%;
+		heigth: 100%;
+	}
+	h1{
+		width: 100%;
+		text-align: center;
+	}
 </style>
 <meta charset="ISO-8859-1">
 <title>Welcome Page</title>
