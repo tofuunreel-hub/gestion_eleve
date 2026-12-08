@@ -1,0 +1,31 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+	pageEncoding="ISO-8859-1"%>
+<%@ page import="com.s4m.jee.ecole.beans.Eleve"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>All Eleve</title>
+</head>
+<body>
+	<h2>Liste de tous les élèves</h2>
+	<table style="width: 60%; border: 1px solid black; margin: auto;">
+		<thead>
+			<tr>
+				<th>Numero</th>
+				<th>Nom</th>
+				<th>Adresse</th>
+			</tr>
+		</thead>
+		<tbody>
+			<c:forEach items="${allelevs}" var="ele">
+				<tr>
+					<td><c:out value="${ele.num}" /></td>
+					<td><c:out value="${ele.nom}" /></td>
+					<td><c:out value="${ele.adresse}" /></td>
+				</tr>
+			</c:forEach>
+		</tbody>
+	</table>
+</body>
+</html>

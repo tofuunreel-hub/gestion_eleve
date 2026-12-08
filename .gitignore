@@ -1,0 +1,14 @@
+# Eclipse (fichiers internes)
+.metadata/
+
+# Serveur Tomcat et sa configuration locale
+apache-tomcat-*/
+Servers/
+
+# Fichiers compiles
+bin/
+build/
+*.class
+
+# macOS
+.DS_Store
