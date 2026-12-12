@@ -20,6 +20,7 @@
 			style="background: none; border: 1px solid #76F527; color: #76F527;" />
 	</form>
 	<p class="titre"><c:out value="${txtresult}" /></p>
+	<p class="titre"><a href="ControleurPrincipal?idaction=getallEleves">Afficher tous les eleves</a></p>
 	<table style="width: 60%; border: 1px solid #76F527; margin: auto;">
 		<thead style="background: #76F527; color: black;">
 			<tr>

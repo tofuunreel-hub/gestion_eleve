@@ -2,6 +2,7 @@ package com.s4m.jee.ecole.inter.metier;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -48,17 +49,19 @@ public class EleveMetier {
 	}
 
 	public static String processGetEleveBynum(HttpServletRequest request) {
-		String pagejsp = "/WEB-INF/error.jsp";
 		String numelev = request.getParameter("numelev");
-		String foundornot = "L'eleve ("+ numelev + ")not found";
-		EleveWrap erecup = EleveDao.getEleveByNum(numelev);
-		if (erecup.getCodeaction() != ActionCode.EMPTY_RESULT && erecup.getElv().getNum().equals(numelev)) {
-			foundornot = "L'eleve ("+ erecup.getElv().getNum() + "," +  erecup.getElv().getNom() +") is found";
+		// recherche vide : on affiche tous les eleves
+		if (numelev == null || numelev.trim().isEmpty()) {
+			return processGetAllEleves(request);
 		}
-		request.setAttribute("txtresult", foundornot);
-		// le resultat s'affiche au-dessus de la liste de tous les eleves
-		pagejsp = processGetAllEleves(request);
-		return pagejsp;
+		EleveWrap erecup = EleveDao.getEleveByNum(numelev.trim());
+		if (erecup.getCodeaction() == ActionCode.SUCCESS_RESULT) {
+			// le tableau ne contient que l'eleve trouve
+			request.setAttribute("allelevs", Collections.singletonList(erecup.getElv()));
+		} else {
+			request.setAttribute("txtresult", "L'eleve (" + numelev + ") not found");
+		}
+		return "/alleleves.jsp";
 	}
 
 	public static String processDeleteEleve(HttpServletRequest request) {
