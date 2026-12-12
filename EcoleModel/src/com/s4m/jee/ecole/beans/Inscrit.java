@@ -2,27 +2,19 @@ package com.s4m.jee.ecole.beans;
 
 public class Inscrit {
 	// attributs
-	private String code;
 	private String num;
-	private Float note;
+	private String code;
+	private float note;
 
-	public Inscrit(String code, String num, Float note) {
+	public Inscrit(String num, String code, float note) {
 		super();
-		this.code = code;
 		this.num = num;
+		this.code = code;
 		this.note = note;
 	}
 
 	public Inscrit() {
-		this("", "", null);
-	}
-
-	public String getCode() {
-		return code;
-	}
-
-	public void setCode(String code) {
-		this.code = code;
+		this(null, null, 0);
 	}
 
 	public String getNum() {
@@ -33,17 +25,25 @@ public class Inscrit {
 		this.num = num;
 	}
 
-	public Float getNote() {
+	public String getCode() {
+		return code;
+	}
+
+	public void setCode(String code) {
+		this.code = code;
+	}
+
+	public float getNote() {
 		return note;
 	}
 
-	public void setNote(Float note) {
+	public void setNote(float note) {
 		this.note = note;
 	}
 
 	@Override
 	public String toString() {
-		return "Inscrit [code=" + code + ", num=" + num + ", note=" + note + "]";
+		return "Inscrit [num=" + num + ", code=" + code + ", note=" + note + "]";
 	}
 
 	public void affiche() {

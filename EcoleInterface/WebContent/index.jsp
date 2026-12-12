@@ -7,18 +7,24 @@
 <style>
 	body{
 		width: 100%;
-		heigth: 100%;
-		background-color: black;
+	}
+	div{
+		width: 100%;
+		height: 300px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 	}
 	h1{
-		width: 100%;
-		text-align: center;
+		font-size: 100px;
 	}
 </style>
 <meta charset="ISO-8859-1">
 <title>Welcome Page</title>
 </head>
 <body>
-	<h1>Welcome Page</h1>
+	<div>
+		<h1>Welcome Page</h1>
+	</div>
 </body>
 </html>

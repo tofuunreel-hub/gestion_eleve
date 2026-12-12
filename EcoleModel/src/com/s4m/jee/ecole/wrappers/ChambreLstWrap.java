@@ -4,26 +4,30 @@ import java.util.ArrayList;
 
 import com.s4m.jee.ecole.beans.Chambre;
 
-/** Retourne une liste d'objets Chambre avec son code d'action */
+/**
+ * Wrapper qui permet de retourner une liste de Chambre en plus de son code d'action
+ * (1 = résultats, 0 = aucun résultat (liste null), -1 = erreur SQL, -2 = autre erreur).
+ */
 public class ChambreLstWrap {
-	private ArrayList<Chambre> lstChambres;
+	private ArrayList<Chambre> lstchambre;
 	private int codeaction;
 
-	public ChambreLstWrap(ArrayList<Chambre> lstChambres, int codeaction) {
-		this.lstChambres = lstChambres;
+	public ChambreLstWrap(ArrayList<Chambre> lstchambre, int codeaction) {
+		super();
+		this.lstchambre = lstchambre;
 		this.codeaction = codeaction;
 	}
 
 	public ChambreLstWrap() {
-		this(null, 0);
+		super();
 	}
 
-	public ArrayList<Chambre> getLstChambres() {
-		return lstChambres;
+	public ArrayList<Chambre> getLstchambre() {
+		return lstchambre;
 	}
 
-	public void setLstChambres(ArrayList<Chambre> lstChambres) {
-		this.lstChambres = lstChambres;
+	public void setLstchambre(ArrayList<Chambre> lstchambre) {
+		this.lstchambre = lstchambre;
 	}
 
 	public int getCodeaction() {

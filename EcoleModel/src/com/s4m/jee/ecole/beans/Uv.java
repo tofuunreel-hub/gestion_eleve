@@ -14,7 +14,7 @@ public class Uv {
 	}
 
 	public Uv() {
-		this("", 0, "");
+		this(null, 0, null);
 	}
 
 	public String getCode() {
@@ -37,6 +37,7 @@ public class Uv {
 		return coord;
 	}
 
+	/** (anciennement mal nommée setNote dans le squelette) */
 	public void setCoord(String coord) {
 		this.coord = coord;
 	}

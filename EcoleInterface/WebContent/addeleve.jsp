@@ -2,6 +2,17 @@
 pageEncoding="ISO-8859-1"%>
 <!DOCTYPE html>
 <html>
+<style>
+	input{
+		background: none;
+		border: 1px solid #76F527;
+		color: #76F527;
+	}
+	.submit{
+		background: #76F527;
+		color: black;
+	}
+</style>
 <head>
 <meta charset="ISO-8859-1">
 <title>Ajout Eleve</title>

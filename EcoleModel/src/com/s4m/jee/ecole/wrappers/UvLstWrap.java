@@ -4,26 +4,30 @@ import java.util.ArrayList;
 
 import com.s4m.jee.ecole.beans.Uv;
 
-/** Retourne une liste d'objets Uv avec son code d'action */
+/**
+ * Wrapper qui permet de retourner une liste de Uv en plus de son code d'action
+ * (1 = résultats, 0 = aucun résultat (liste null), -1 = erreur SQL, -2 = autre erreur).
+ */
 public class UvLstWrap {
-	private ArrayList<Uv> lstUvs;
+	private ArrayList<Uv> lstuv;
 	private int codeaction;
 
-	public UvLstWrap(ArrayList<Uv> lstUvs, int codeaction) {
-		this.lstUvs = lstUvs;
+	public UvLstWrap(ArrayList<Uv> lstuv, int codeaction) {
+		super();
+		this.lstuv = lstuv;
 		this.codeaction = codeaction;
 	}
 
 	public UvLstWrap() {
-		this(null, 0);
+		super();
 	}
 
-	public ArrayList<Uv> getLstUvs() {
-		return lstUvs;
+	public ArrayList<Uv> getLstuv() {
+		return lstuv;
 	}
 
-	public void setLstUvs(ArrayList<Uv> lstUvs) {
-		this.lstUvs = lstUvs;
+	public void setLstuv(ArrayList<Uv> lstuv) {
+		this.lstuv = lstuv;
 	}
 
 	public int getCodeaction() {

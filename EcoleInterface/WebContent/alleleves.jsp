@@ -13,9 +13,9 @@
 <title>All Eleve</title>
 </head>
 <body>
-	<h2>Liste de tous les élèves</h2>
-	<table style="width: 60%; border: 1px solid black; margin: auto;">
-		<thead>
+	<h2 style="width: 100%; text-align: center;">Liste de tous les élèves</h2>
+	<table style="width: 60%; border: 1px solid #76F527; margin: auto;">
+		<thead style="background: #76F527; color: black;">
 			<tr>
 				<th>Numero</th>
 				<th>Nom</th>

@@ -2,12 +2,16 @@ package com.s4m.jee.ecole.wrappers;
 
 import com.s4m.jee.ecole.beans.Chambre;
 
-/** Retourne un objet Chambre avec son code d'action */
+/**
+ * Wrapper qui permet de retourner un objet Chambre en plus de son code d'action
+ * (1 = trouvé, 0 = non trouvé, -1 = erreur SQL, -2 = autre erreur).
+ */
 public class ChambreWrap {
 	private Chambre chambre;
 	private int codeaction;
 
 	public ChambreWrap(Chambre chambre, int codeaction) {
+		super();
 		this.chambre = chambre;
 		this.codeaction = codeaction;
 	}

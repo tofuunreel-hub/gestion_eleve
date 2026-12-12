@@ -17,7 +17,7 @@
 					<td><input type="text" name="numelev" id="numelev" /></td>
 
 					<td width="120px"><input type="submit" value="Valider"
-						class="submit" /></td>
+						class="submit" style="background: none; border: 1px solid #76F527;" /></td>
 			</table>
 		</form>
 		<br>

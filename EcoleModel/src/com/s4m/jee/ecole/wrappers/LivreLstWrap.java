@@ -4,26 +4,30 @@ import java.util.ArrayList;
 
 import com.s4m.jee.ecole.beans.Livre;
 
-/** Retourne une liste d'objets Livre avec son code d'action */
+/**
+ * Wrapper qui permet de retourner une liste de Livre en plus de son code d'action
+ * (1 = résultats, 0 = aucun résultat (liste null), -1 = erreur SQL, -2 = autre erreur).
+ */
 public class LivreLstWrap {
-	private ArrayList<Livre> lstLivres;
+	private ArrayList<Livre> lstlivre;
 	private int codeaction;
 
-	public LivreLstWrap(ArrayList<Livre> lstLivres, int codeaction) {
-		this.lstLivres = lstLivres;
+	public LivreLstWrap(ArrayList<Livre> lstlivre, int codeaction) {
+		super();
+		this.lstlivre = lstlivre;
 		this.codeaction = codeaction;
 	}
 
 	public LivreLstWrap() {
-		this(null, 0);
+		super();
 	}
 
-	public ArrayList<Livre> getLstLivres() {
-		return lstLivres;
+	public ArrayList<Livre> getLstlivre() {
+		return lstlivre;
 	}
 
-	public void setLstLivres(ArrayList<Livre> lstLivres) {
-		this.lstLivres = lstLivres;
+	public void setLstlivre(ArrayList<Livre> lstlivre) {
+		this.lstlivre = lstlivre;
 	}
 
 	public int getCodeaction() {

@@ -2,12 +2,16 @@ package com.s4m.jee.ecole.wrappers;
 
 import com.s4m.jee.ecole.beans.Uv;
 
-/** Retourne un objet Uv avec son code d'action */
+/**
+ * Wrapper qui permet de retourner un objet Uv en plus de son code d'action
+ * (1 = trouvé, 0 = non trouvé, -1 = erreur SQL, -2 = autre erreur).
+ */
 public class UvWrap {
 	private Uv uv;
 	private int codeaction;
 
 	public UvWrap(Uv uv, int codeaction) {
+		super();
 		this.uv = uv;
 		this.codeaction = codeaction;
 	}
