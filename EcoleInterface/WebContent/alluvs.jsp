@@ -1,0 +1,34 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+	pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Liste de toutes les UV</title>
+</head>
+<body>
+	<h2 class="titre">Liste de toutes les UV</h2>
+	<p class="titre"><c:out value="${txterro}" /></p>
+	<c:if test="${empty alluvs and empty txterro}">
+		<p class="titre">Aucune UV.</p>
+	</c:if>
+	<table class="liste">
+		<thead>
+			<tr>
+				<th>Code</th>
+				<th>Nombre d'heures</th>
+				<th>Coordonn&eacute;es</th>
+			</tr>
+		</thead>
+		<tbody>
+			<c:forEach items="${alluvs}" var="uv">
+				<tr>
+					<td><c:out value="${uv.code}" /></td>
+					<td><c:out value="${uv.nbh}" /></td>
+					<td><c:out value="${uv.coord}" /></td>
+				</tr>
+			</c:forEach>
+		</tbody>
+	</table>
+</body>
+</html>

@@ -2,6 +2,8 @@ package com.s4m.jee.ecole.inter.metier;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -54,7 +56,8 @@ public class EleveMetier {
 			foundornot = "L'eleve ("+ erecup.getElv().getNum() + "," +  erecup.getElv().getNom() +") is found";
 		}
 		request.setAttribute("txtresult", foundornot);
-		pagejsp = "/foundornot.jsp";
+		// le resultat s'affiche au-dessus de la liste de tous les eleves
+		pagejsp = processGetAllEleves(request);
 		return pagejsp;
 	}
 
@@ -83,6 +86,18 @@ public class EleveMetier {
 		return null;
 	}
 	
+	/** Associe le numero de chaque eleve a son nom */
+	public static Map<String, String> getNomsParNum() {
+		Map<String, String> noms = new HashMap<String, String>();
+		EleveLstWrap wrp = EleveDao.getAllEleves();
+		if (wrp.getCodeaction() == ActionCode.SUCCESS_RESULT) {
+			for (Eleve e : wrp.getLstelv()) {
+				noms.put(e.getNum(), e.getNom());
+			}
+		}
+		return noms;
+	}
+
 	//To develop other cases
 
 }

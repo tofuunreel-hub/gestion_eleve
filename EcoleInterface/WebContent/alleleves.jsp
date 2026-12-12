@@ -10,10 +10,16 @@
        }
 </style>
 <meta charset="ISO-8859-1">
-<title>All Eleve</title>
+<title>Eleve</title>
 </head>
 <body>
 	<h2 style="width: 100%; text-align: center;">Liste de tous les élèves</h2>
+	<form class="titre" action="ControleurPrincipal?idaction=getelevebynum" method="POST">
+		Numero Eleve : <input type="text" name="numelev" id="numelev" />
+		<input type="submit" value="Rechercher"
+			style="background: none; border: 1px solid #76F527; color: #76F527;" />
+	</form>
+	<p class="titre"><c:out value="${txtresult}" /></p>
 	<table style="width: 60%; border: 1px solid #76F527; margin: auto;">
 		<thead style="background: #76F527; color: black;">
 			<tr>

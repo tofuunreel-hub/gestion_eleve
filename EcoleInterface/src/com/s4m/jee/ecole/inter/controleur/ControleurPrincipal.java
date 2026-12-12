@@ -8,7 +8,11 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.s4m.jee.ecole.inter.metier.ChambreMetier;
 import com.s4m.jee.ecole.inter.metier.EleveMetier;
+import com.s4m.jee.ecole.inter.metier.InscritMetier;
+import com.s4m.jee.ecole.inter.metier.LivreMetier;
+import com.s4m.jee.ecole.inter.metier.UvMetier;
 
 /**
  * Servlet implementation class ControleurPrincipal
@@ -65,19 +69,27 @@ public class ControleurPrincipal extends HttpServlet {
 		/**********************************************************
 		 * Traitement metier pour les fonctionnalites de la chambre
 		 *********************************************************/
-		//TD DO
+		else if (idform.equals("getallChambres")) {
+			pagejsp = ChambreMetier.processGetAllChambres(request);
+		}
 		/**********************************************************
 		 * Traitement metier pour les fonctionnalites de Livre
 		 *********************************************************/
-		//TD DO
+		else if (idform.equals("getallLivres")) {
+			pagejsp = LivreMetier.processGetAllLivres(request);
+		}
 		/**********************************************************
 		 * Traitement metier pour les fonctionnalites de Uv
 		 *********************************************************/
-		//TD DO
+		else if (idform.equals("getallUvs")) {
+			pagejsp = UvMetier.processGetAllUvs(request);
+		}
 		/**********************************************************
 		 * Traitement metier pour les fonctionnalites de Inscrit
 		 *********************************************************/
-		//TD DO
+		else if (idform.equals("getallInscrits")) {
+			pagejsp = InscritMetier.processGetAllInscrits(request);
+		}
 		// Confirmer le dispatching
 		this.getServletContext().getRequestDispatcher(pagejsp).forward(request, response);
 	}
