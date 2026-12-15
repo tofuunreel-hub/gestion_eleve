@@ -19,13 +19,20 @@ Application web Java EE de gestion d'une école : élèves, chambres, livres, un
 
 | Domaine | Actions disponibles |
 |---|---|
-| **Élèves** | Lister tous les élèves, rechercher par numéro, ajouter, modifier, supprimer |
-| **Chambres** | Lister toutes les chambres |
-| **Livres** | Lister tous les livres |
-| **UV** | Lister toutes les UV |
-| **Inscriptions** | Lister toutes les inscriptions (élève, UV, note) |
+| **Élèves** | Lister, rechercher par numéro, ajouter, modifier (adresse, chambre), supprimer |
+| **Chambres** | Lister, rechercher par numéro, ajouter, modifier (occupant, prix), supprimer |
+| **Livres** | Lister, rechercher par cote, ajouter, modifier (titre, emprunteur), supprimer |
+| **UV** | Lister, rechercher par code, ajouter, modifier (heures, coordonnées), supprimer |
+| **Inscriptions** | Lister, rechercher par numéro d'élève, ajouter, modifier (note), supprimer |
 
-La couche DAO propose en plus des recherches supplémentaires (par nom, âge, numéro de chambre, chambres libres, livres disponibles, chambres au-dessus d'un prix, etc.) qui ne sont pas toutes encore exposées dans l'interface web.
+Interface commune à toutes les listes :
+
+- une **barre de recherche** à gauche du tableau, avec un lien **Tous** pour réafficher la liste complète ;
+- un bouton **Ajouter** en haut à droite, qui déroule le formulaire d'ajout ;
+- une colonne **Actions** avec un crayon ✏ (formulaire de modification, `edit.jsp`) et une croix ✖ (suppression après confirmation) ;
+- un message de résultat (succès ou erreur) après chaque opération.
+
+La couche DAO propose en plus des recherches supplémentaires (par nom, âge, chambres libres, livres disponibles, chambres au-dessus d'un prix, etc.) qui ne sont pas toutes exposées dans l'interface web.
 
 ## Technologies
 
@@ -51,8 +58,8 @@ Le dépôt est un *workspace* Eclipse contenant plusieurs projets :
 ├── EcoleInterface/      # Application web (projet Dynamic Web)
 │   ├── src/.../inter/
 │   │   ├── controleur/  #   ControleurPrincipal (servlet unique)
-│   │   └── metier/      #   EleveMetier, ChambreMetier, LivreMetier, UvMetier, InscritMetier
-│   └── WebContent/      #   JSP, ressources (campus.jpg), WEB-INF (menu, taglibs, lib/*.jar)
+│   │   └── metier/      #   EleveMetier, ChambreMetier, LivreMetier, UvMetier, InscritMetier, EditForm
+│   └── WebContent/      #   JSP (all*.jsp = listes, edit.jsp = modification), ressources, WEB-INF (menu, taglibs, lib/*.jar)
 ├── EcoleModel_2/        # Version antérieure / alternative du modèle
 ├── FirstDWProjectEE/    # Projet d'initiation (BonjourServlet)
 └── Servers/, apache-tomcat-9.0.100/, .metadata/   # Config Eclipse/Tomcat locale (ignorés par Git)
@@ -74,17 +81,15 @@ Navigateur ──► JSP (formulaires / liens) ──► ControleurPrincipal ─
 
 Actions (`idaction`) gérées :
 
-| `idaction` | Traitement |
-|---|---|
-| `getelevebynum` | Recherche d'un élève par numéro (`numelev`) |
-| `addEleve` | Ajout d'un élève (`numelev`, `nomelev`, `agelev`, `adresselev`) |
-| `deleteEleveBynum` | Suppression d'un élève |
-| `getallEleves` | Liste des élèves |
-| `updateeleve` | Mise à jour d'un élève |
-| `getallChambres` | Liste des chambres |
-| `getallLivres` | Liste des livres |
-| `getallUvs` | Liste des UV |
-| `getallInscrits` | Liste des inscriptions |
+| Entité | Lister | Rechercher | Ajouter | Formulaire de modif. | Modifier | Supprimer |
+|---|---|---|---|---|---|---|
+| Élève | `getallEleves` | `getelevebynum` (`numelev`) | `addEleve` | `editEleve` | `updateeleve` | `deleteEleveBynum` |
+| Chambre | `getallChambres` | `searchchambre` (`q`) | `addchambre` | `editchambre` | `updatechambre` | `deletechambre` |
+| Livre | `getallLivres` | `searchlivre` (`q`) | `addlivre` | `editlivre` | `updatelivre` | `deletelivre` |
+| UV | `getallUvs` | `searchuv` (`q`) | `adduv` | `edituv` | `updateuv` | `deleteuv` |
+| Inscription | `getallInscrits` | `searchinscrit` (`q`) | `addinscrit` | `editinscrit` | `updateinscrit` | `deleteinscrit` |
+
+Le formulaire de modification est générique : chaque classe Metier construit un objet `EditForm` (titre, clés, champs) que `edit.jsp` affiche. Après chaque ajout, modification ou suppression, la liste est rechargée avec un message (`txtinfo`).
 
 Les requêtes SQL passent par `DBHelper`, qui utilise des **`PreparedStatement`** (protection contre l'injection SQL, apostrophes gérées) et ouvre/ferme la connexion à chaque appel.
 
@@ -132,11 +137,9 @@ Base MySQL : **`ecole2026`**. Tables déduites des beans et des DAO :
 
 ## Utilisation
 
-La page d'accueil (`index.jsp`) et le menu commun (`WEB-INF/menu.jsp`) donnent accès à :
+Le menu commun (`WEB-INF/menu.jsp`) donne accès à l'accueil et aux listes **Eleves / Chambres / Livres / UV / Inscriptions**. Chaque liste permet de rechercher, ajouter, modifier (✏) et supprimer (✖).
 
-- **Menu** : accueil avec recherche d'un élève par numéro
-- **Add Eleve** : formulaire d'ajout (`addeleve.jsp`)
-- **Eleves / Chambres / Livres / UV / Inscriptions** : listes complètes
+Remarques : une chambre ou un livre peut être laissé libre en vidant le champ occupant/emprunteur ; la date de prêt d'un livre se saisit au format `AAAAMMJJ` ; supprimer un élément encore référencé ailleurs (ex. une chambre occupée) est refusé par la base et signalé par un message.
 
 Exemples d'URL directes :
 
@@ -168,7 +171,7 @@ Les tests des DAO sont des classes à exécuter via `main` (*Run As > Java Appli
 - Identifiants de base de données écrits en dur dans `DBAction` (à externaliser, ex. fichier de configuration ou `DataSource` JNDI).
 - Connexion unique statique, non adaptée à un usage concurrent (envisager un pool de connexions).
 - `ControleurPrincipal` redirige par défaut vers `/WEB-INF/error.jsp`, qui n'existe pas encore ; un `idaction` absent provoque une `NullPointerException`.
-- Chambres, livres, UV et inscriptions sont en lecture seule côté interface.
+- `addeleve.jsp` n'est plus dans le menu mais reste utilisée pour afficher l'erreur « élève existant » lors d'un ajout en doublon.
 - Pas de script SQL d'initialisation ni de tests automatisés (JUnit).
 - Pilote JDBC 5.1.7 ancien : passer à `mysql-connector-j` 8.x (`com.mysql.cj.jdbc.Driver`).
 
