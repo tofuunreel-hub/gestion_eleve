@@ -47,4 +47,32 @@ public class LivreMetier {
 		return processGetAllLivres(request);
 	}
 
+
+	public static String processSearchLivre(HttpServletRequest request) {
+		String q = EditForm.param(request, "q");
+		if (q.isEmpty()) {
+			return processGetAllLivres(request);
+		}
+		LivreWrap w = LivreDao.getLivreByCote(q);
+		if (w.getCodeaction() == ActionCode.SUCCESS_RESULT) {
+			request.setAttribute("alllivres", java.util.Collections.singletonList(w.getLivre()));
+		} else {
+			request.setAttribute("txtinfo", "Le livre (" + q + ") est introuvable.");
+		}
+		request.setAttribute("noms", EleveMetier.getNomsParNum());
+		return "/alllivres.jsp";
+	}
+
+	public static String processAddLivre(HttpServletRequest request) {
+		try {
+			String date = EditForm.param(request, "datepret");
+			Livre l = new Livre(EditForm.param(request, "cote"), EditForm.param(request, "num"),
+					EditForm.param(request, "titre"), date.isEmpty() ? 0 : Integer.parseInt(date));
+			request.setAttribute("txtinfo", EditForm.msgAdd(LivreDao.addLivre(l)));
+		} catch (NumberFormatException ex) {
+			request.setAttribute("txtinfo", "Erreur : la date doit etre au format AAAAMMJJ.");
+		}
+		return processGetAllLivres(request);
+	}
+
 }

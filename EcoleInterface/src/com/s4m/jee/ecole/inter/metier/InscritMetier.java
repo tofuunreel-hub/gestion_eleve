@@ -55,4 +55,41 @@ public class InscritMetier {
 		return processGetAllInscrits(request);
 	}
 
+
+	/** Recherche par numero d'eleve : toutes ses inscriptions */
+	public static String processSearchInscrit(HttpServletRequest request) {
+		String q = EditForm.param(request, "q");
+		if (q.isEmpty()) {
+			return processGetAllInscrits(request);
+		}
+		InscritLstWrap wrp = InscritDao.getAllInscriptions();
+		java.util.List<com.s4m.jee.ecole.beans.Inscrit> found = new java.util.ArrayList<com.s4m.jee.ecole.beans.Inscrit>();
+		if (wrp.getCodeaction() == ActionCode.SUCCESS_RESULT) {
+			for (com.s4m.jee.ecole.beans.Inscrit i : wrp.getLstinscrit()) {
+				if (i.getNum().equals(q)) {
+					found.add(i);
+				}
+			}
+		}
+		if (found.isEmpty()) {
+			request.setAttribute("txtinfo", "Aucune inscription pour l'eleve (" + q + ").");
+		} else {
+			request.setAttribute("allinscrits", found);
+		}
+		request.setAttribute("noms", EleveMetier.getNomsParNum());
+		return "/allinscrits.jsp";
+	}
+
+	public static String processAddInscrit(HttpServletRequest request) {
+		try {
+			com.s4m.jee.ecole.beans.Inscrit i = new com.s4m.jee.ecole.beans.Inscrit(EditForm.param(request, "num"),
+					EditForm.param(request, "code"),
+					Float.parseFloat(EditForm.param(request, "note").replace(',', '.')));
+			request.setAttribute("txtinfo", EditForm.msgAdd(InscritDao.addInscrit(i)));
+		} catch (NumberFormatException ex) {
+			request.setAttribute("txtinfo", "Erreur : la note doit etre un nombre.");
+		}
+		return processGetAllInscrits(request);
+	}
+
 }

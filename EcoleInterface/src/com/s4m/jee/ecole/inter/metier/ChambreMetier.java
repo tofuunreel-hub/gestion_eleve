@@ -62,4 +62,35 @@ public class ChambreMetier {
 		return processGetAllChambres(request);
 	}
 
+
+	public static String processSearchChambre(HttpServletRequest request) {
+		String q = EditForm.param(request, "q");
+		if (q.isEmpty()) {
+			return processGetAllChambres(request);
+		}
+		try {
+			ChambreWrap w = ChambreDao.getChambreByNo(Integer.parseInt(q));
+			if (w.getCodeaction() == ActionCode.SUCCESS_RESULT) {
+				request.setAttribute("allchambres", java.util.Collections.singletonList(w.getChambre()));
+			} else {
+				request.setAttribute("txtinfo", "La chambre (" + q + ") est introuvable.");
+			}
+		} catch (NumberFormatException ex) {
+			request.setAttribute("txtinfo", "Erreur : numero de chambre invalide.");
+		}
+		request.setAttribute("noms", EleveMetier.getNomsParNum());
+		return "/allchambres.jsp";
+	}
+
+	public static String processAddChambre(HttpServletRequest request) {
+		try {
+			Chambre c = new Chambre(EditForm.param(request, "num"), Integer.parseInt(EditForm.param(request, "no")),
+					Double.parseDouble(EditForm.param(request, "prix").replace(',', '.')));
+			request.setAttribute("txtinfo", EditForm.msgAdd(ChambreDao.addChambre(c)));
+		} catch (NumberFormatException ex) {
+			request.setAttribute("txtinfo", "Erreur : numero de chambre ou prix invalide.");
+		}
+		return processGetAllChambres(request);
+	}
+
 }

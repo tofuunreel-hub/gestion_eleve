@@ -75,6 +75,16 @@ public class EditForm {
 		return "Erreur : modification impossible (valeur ou reference invalide).";
 	}
 
+	/** Message affiche apres un ajout */
+	public static String msgAdd(int code) {
+		if (code > 0) {
+			return "Ajout effectue.";
+		} else if (code == -2) {
+			return "Erreur : cet identifiant existe deja.";
+		}
+		return "Erreur : ajout impossible (valeur ou reference invalide).";
+	}
+
 	/** Message affiche apres une suppression */
 	public static String msgDelete(int code) {
 		if (code > 0) {

@@ -75,6 +75,12 @@ public class ControleurPrincipal extends HttpServlet {
 		else if (idform.equals("getallChambres")) {
 			pagejsp = ChambreMetier.processGetAllChambres(request);
 		}
+		else if (idform.equals("searchchambre")) {
+			pagejsp = ChambreMetier.processSearchChambre(request);
+		}
+		else if (idform.equals("addchambre")) {
+			pagejsp = ChambreMetier.processAddChambre(request);
+		}
 		else if (idform.equals("editchambre")) {
 			pagejsp = ChambreMetier.processEditChambre(request);
 		}
@@ -89,6 +95,12 @@ public class ControleurPrincipal extends HttpServlet {
 		 *********************************************************/
 		else if (idform.equals("getallLivres")) {
 			pagejsp = LivreMetier.processGetAllLivres(request);
+		}
+		else if (idform.equals("searchlivre")) {
+			pagejsp = LivreMetier.processSearchLivre(request);
+		}
+		else if (idform.equals("addlivre")) {
+			pagejsp = LivreMetier.processAddLivre(request);
 		}
 		else if (idform.equals("editlivre")) {
 			pagejsp = LivreMetier.processEditLivre(request);
@@ -105,6 +117,12 @@ public class ControleurPrincipal extends HttpServlet {
 		else if (idform.equals("getallUvs")) {
 			pagejsp = UvMetier.processGetAllUvs(request);
 		}
+		else if (idform.equals("searchuv")) {
+			pagejsp = UvMetier.processSearchUv(request);
+		}
+		else if (idform.equals("adduv")) {
+			pagejsp = UvMetier.processAddUv(request);
+		}
 		else if (idform.equals("edituv")) {
 			pagejsp = UvMetier.processEditUv(request);
 		}
@@ -119,6 +137,12 @@ public class ControleurPrincipal extends HttpServlet {
 		 *********************************************************/
 		else if (idform.equals("getallInscrits")) {
 			pagejsp = InscritMetier.processGetAllInscrits(request);
+		}
+		else if (idform.equals("searchinscrit")) {
+			pagejsp = InscritMetier.processSearchInscrit(request);
+		}
+		else if (idform.equals("addinscrit")) {
+			pagejsp = InscritMetier.processAddInscrit(request);
 		}
 		else if (idform.equals("editinscrit")) {
 			pagejsp = InscritMetier.processEditInscrit(request);

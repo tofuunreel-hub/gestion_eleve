@@ -51,4 +51,30 @@ public class UvMetier {
 		return processGetAllUvs(request);
 	}
 
+
+	public static String processSearchUv(HttpServletRequest request) {
+		String q = EditForm.param(request, "q");
+		if (q.isEmpty()) {
+			return processGetAllUvs(request);
+		}
+		UvWrap w = UvDao.getUvByCode(q);
+		if (w.getCodeaction() == ActionCode.SUCCESS_RESULT) {
+			request.setAttribute("alluvs", java.util.Collections.singletonList(w.getUv()));
+		} else {
+			request.setAttribute("txtinfo", "L'UV (" + q + ") est introuvable.");
+		}
+		return "/alluvs.jsp";
+	}
+
+	public static String processAddUv(HttpServletRequest request) {
+		try {
+			Uv uv = new Uv(EditForm.param(request, "code"), Integer.parseInt(EditForm.param(request, "nbh")),
+					EditForm.param(request, "coord"));
+			request.setAttribute("txtinfo", EditForm.msgAdd(UvDao.addUv(uv)));
+		} catch (NumberFormatException ex) {
+			request.setAttribute("txtinfo", "Erreur : le nombre d'heures doit etre un entier.");
+		}
+		return processGetAllUvs(request);
+	}
+
 }
