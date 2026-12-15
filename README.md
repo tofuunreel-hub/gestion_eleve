@@ -18,7 +18,6 @@ Application web Java EE de gestion d'une école : élèves, chambres, livres, un
 
 ## GitHub
 Lien du repo: https://github.com/tofuunreel-hub/gestion_eleve
-Repo privé
 
 ## Fonctionnalités
 
