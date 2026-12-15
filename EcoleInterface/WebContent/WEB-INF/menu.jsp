@@ -65,7 +65,6 @@
 	<img src="resources/campus.jpg" alt="Campus School of Engineering">
 	<ul>
 		<li><a href="index.jsp"><span class="hover">[</span>Menu<span class="hover">]</span></a></li>
-		<li><a href="addeleve.jsp"><span class="hover">[</span>Add Eleve<span class="hover">]</span></a></li>
 		<li><a href="ControleurPrincipal?idaction=getallEleves"><span class="hover">[</span>Eleves<span class="hover">]</span></a></li>
 		<li><a href="ControleurPrincipal?idaction=getallChambres"><span class="hover">[</span>Chambres<span class="hover">]</span></a></li>
 		<li><a href="ControleurPrincipal?idaction=getallLivres"><span class="hover">[</span>Livres<span class="hover">]</span></a></li>
