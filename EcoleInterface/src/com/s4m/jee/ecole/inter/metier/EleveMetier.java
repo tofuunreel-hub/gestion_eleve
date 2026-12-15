@@ -65,8 +65,22 @@ public class EleveMetier {
 	}
 
 	public static String processDeleteEleve(HttpServletRequest request) {
-		// TODO Auto-generated method stub
-		return null;
+		int code = EleveDao.deleteEleveBynum(EditForm.param(request, "num"));
+		request.setAttribute("txtinfo", EditForm.msgDelete(code));
+		return processGetAllEleves(request);
+	}
+
+	public static String processEditEleve(HttpServletRequest request) {
+		EleveWrap w = EleveDao.getEleveByNum(EditForm.param(request, "num"));
+		if (w.getCodeaction() != ActionCode.SUCCESS_RESULT) {
+			request.setAttribute("txtinfo", EditForm.msgUpdate(w.getCodeaction()));
+			return processGetAllEleves(request);
+		}
+		Eleve e = w.getElv();
+		request.setAttribute("editform", new EditForm("Modifier l'eleve " + e.getNom(), "updateeleve", "getallEleves")
+				.key("num", e.getNum()).field("adresse", "Adresse", e.getAdresse())
+				.field("no", "Numero de chambre (0 = aucune)", e.getNo()));
+		return "/edit.jsp";
 	}
 
 	public static String processGetAllEleves(HttpServletRequest request) {
@@ -85,8 +99,17 @@ public class EleveMetier {
 	}
 
 	public static String processUpdateEleve(HttpServletRequest request) {
-		// TODO Auto-generated method stub
-		return null;
+		String num = EditForm.param(request, "num");
+		int code;
+		try {
+			int no = Integer.parseInt(EditForm.param(request, "no").isEmpty() ? "0" : EditForm.param(request, "no"));
+			code = EditForm.combine(EleveDao.updateEleveAdresseBynum(num, EditForm.param(request, "adresse")),
+					EleveDao.updateEleveNumChambreBynum(num, no));
+			request.setAttribute("txtinfo", EditForm.msgUpdate(code));
+		} catch (NumberFormatException ex) {
+			request.setAttribute("txtinfo", "Erreur : le numero de chambre doit etre un entier.");
+		}
+		return processGetAllEleves(request);
 	}
 	
 	/** Associe le numero de chaque eleve a son nom */

@@ -18,4 +18,41 @@ public class InscritMetier {
 		return "/allinscrits.jsp";
 	}
 
+	public static String processDeleteInscrit(HttpServletRequest request) {
+		int code = InscritDao.deleteInscription(EditForm.param(request, "num"), EditForm.param(request, "code"));
+		request.setAttribute("txtinfo", EditForm.msgDelete(code));
+		return processGetAllInscrits(request);
+	}
+
+	public static String processEditInscrit(HttpServletRequest request) {
+		String num = EditForm.param(request, "num");
+		String code = EditForm.param(request, "code");
+		// l'inscription est retrouvee dans la liste (pas de getter unitaire dans le DAO)
+		InscritLstWrap wrp = InscritDao.getAllInscriptions();
+		if (wrp.getCodeaction() == ActionCode.SUCCESS_RESULT) {
+			for (com.s4m.jee.ecole.beans.Inscrit i : wrp.getLstinscrit()) {
+				if (i.getNum().equals(num) && i.getCode().equals(code)) {
+					request.setAttribute("editform",
+							new EditForm("Modifier la note de " + num + " en " + code, "updateinscrit", "getallInscrits")
+									.key("num", num).key("code", code).field("note", "Note", i.getNote()));
+					return "/edit.jsp";
+				}
+			}
+		}
+		request.setAttribute("txtinfo", EditForm.msgUpdate(ActionCode.EMPTY_RESULT));
+		return processGetAllInscrits(request);
+	}
+
+	public static String processUpdateInscrit(HttpServletRequest request) {
+		try {
+			float note = Float.parseFloat(EditForm.param(request, "note").replace(',', '.'));
+			int res = InscritDao.updateNoteInscrit(EditForm.param(request, "num"), EditForm.param(request, "code"),
+					note);
+			request.setAttribute("txtinfo", EditForm.msgUpdate(res));
+		} catch (NumberFormatException ex) {
+			request.setAttribute("txtinfo", "Erreur : la note doit etre un nombre.");
+		}
+		return processGetAllInscrits(request);
+	}
+
 }

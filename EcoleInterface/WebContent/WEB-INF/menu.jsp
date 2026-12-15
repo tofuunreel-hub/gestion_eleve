@@ -45,6 +45,16 @@
         		border: 1px solid #76F527;
         		text-align: center;
         }
+        .actions{ text-align: center; white-space: nowrap; }
+        .edit, .del{ cursor: pointer; margin: 0 6px; font-size: 1em; }
+        .del{ background: none; border: none; padding: 0; }
+        form.inline{ display: inline; }
+        .editform{ width: 40%; margin: 20px auto; }
+        .editform label{ display: block; margin-top: 10px; }
+        .editform input[type=text]{ width: 100%; box-sizing: border-box; }
+        .editform input[type=submit], .editform a.btn{ margin-top: 15px; background: none; border: 1px solid #76F527; color: #76F527; padding: 3px 10px; }
+        .edit{ color: #76F527; }
+        .del{ color: #ff4d4d; }
         .liste th{
         		background: #76F527;
         		color: black;

@@ -69,8 +69,20 @@ public class ControleurPrincipal extends HttpServlet {
 		/**********************************************************
 		 * Traitement metier pour les fonctionnalites de la chambre
 		 *********************************************************/
+		else if (idform.equals("editEleve")) {
+			pagejsp = EleveMetier.processEditEleve(request);
+		}
 		else if (idform.equals("getallChambres")) {
 			pagejsp = ChambreMetier.processGetAllChambres(request);
+		}
+		else if (idform.equals("editchambre")) {
+			pagejsp = ChambreMetier.processEditChambre(request);
+		}
+		else if (idform.equals("updatechambre")) {
+			pagejsp = ChambreMetier.processUpdateChambre(request);
+		}
+		else if (idform.equals("deletechambre")) {
+			pagejsp = ChambreMetier.processDeleteChambre(request);
 		}
 		/**********************************************************
 		 * Traitement metier pour les fonctionnalites de Livre
@@ -78,17 +90,44 @@ public class ControleurPrincipal extends HttpServlet {
 		else if (idform.equals("getallLivres")) {
 			pagejsp = LivreMetier.processGetAllLivres(request);
 		}
+		else if (idform.equals("editlivre")) {
+			pagejsp = LivreMetier.processEditLivre(request);
+		}
+		else if (idform.equals("updatelivre")) {
+			pagejsp = LivreMetier.processUpdateLivre(request);
+		}
+		else if (idform.equals("deletelivre")) {
+			pagejsp = LivreMetier.processDeleteLivre(request);
+		}
 		/**********************************************************
 		 * Traitement metier pour les fonctionnalites de Uv
 		 *********************************************************/
 		else if (idform.equals("getallUvs")) {
 			pagejsp = UvMetier.processGetAllUvs(request);
 		}
+		else if (idform.equals("edituv")) {
+			pagejsp = UvMetier.processEditUv(request);
+		}
+		else if (idform.equals("updateuv")) {
+			pagejsp = UvMetier.processUpdateUv(request);
+		}
+		else if (idform.equals("deleteuv")) {
+			pagejsp = UvMetier.processDeleteUv(request);
+		}
 		/**********************************************************
 		 * Traitement metier pour les fonctionnalites de Inscrit
 		 *********************************************************/
 		else if (idform.equals("getallInscrits")) {
 			pagejsp = InscritMetier.processGetAllInscrits(request);
+		}
+		else if (idform.equals("editinscrit")) {
+			pagejsp = InscritMetier.processEditInscrit(request);
+		}
+		else if (idform.equals("updateinscrit")) {
+			pagejsp = InscritMetier.processUpdateInscrit(request);
+		}
+		else if (idform.equals("deleteinscrit")) {
+			pagejsp = InscritMetier.processDeleteInscrit(request);
 		}
 		// Confirmer le dispatching
 		this.getServletContext().getRequestDispatcher(pagejsp).forward(request, response);
